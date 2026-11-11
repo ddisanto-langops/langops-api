@@ -17,6 +17,7 @@ from schemas.error_schemas import (
 )
 from routers import products, idml, apistatus, webhooks
 from auth import verify_jwt
+from prometheus_fastapi_instrumentator import Instrumentator
 
 auth_docs_blurb = """
 # 🔐 Authentication & Zero Trust Architecture
@@ -56,6 +57,7 @@ Cloudflare's JWTs have an `aud` claim, which must match at least one entry in th
 
 app = FastAPI(title="PCG LangOps API", description=auth_docs_blurb, version="1.0.5", default_response_class=CamelJSONResponse)
 logger = logging.getLogger("uvicorn.error")
+Instrumentator().instrument(app).expose(app)
 
 # -------------------
 # API ROUTES

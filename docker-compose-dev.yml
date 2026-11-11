@@ -30,9 +30,40 @@ services:
       --url 0.0.0.0:5432
     networks:
       - shared-network
+  
+  # Metrics
+  cadvisor: # Docker metrics
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    pid: host
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    command:
+      - '--disable_metrics=disk,diskIO,percpu,sched,tcp,udp,referenced_memory'
+    networks:
+      - shared-network
+
+  node-exporter: # host LXC metrics
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    restart: unless-stopped
+    ports:
+      - "9100:9100"
+    pid: host
+    command:
+      - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)'
+    networks:
+      - shared-network
+
+
 
 # Using 0.0.0.0 so it listens on all interfaces, not just insinde its own container
-
 networks:
   shared-network:
     external: true

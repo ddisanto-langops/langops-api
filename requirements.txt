@@ -8,3 +8,4 @@ asyncpg
 requests
 pyjwt
 cryptography
+prometheus-fastapi-instrumentator
