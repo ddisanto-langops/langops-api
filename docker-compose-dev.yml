@@ -6,7 +6,7 @@ services:
     ports:
       - "8000:8000"
     env_file:
-      - /etc/langops-api/secrets.env
+      - .env
     restart: unless-stopped
     volumes:
       - .:/app
@@ -14,27 +14,36 @@ services:
       - WATCHFILES_FORCE_POLLING=true # make sure it hot-reloads on edits
       - DB_HOST=${DB_HOST_DEV}
     depends_on:
-      - db-dev
+      - postgres
     networks:
-      - shared-network
+      - langops-dev
 
-  db-dev:
-    image: cloudflare/cloudflared:latest
+  postgres:
+    image: postgres:16
+    container_name: langops-db
+    restart: unless-stopped
+    env_file:
+      - .env.dev
     environment:
-      - TUNNEL_SERVICE_TOKEN_ID=${DB_CF_ACCESS_CLIENT_ID}
-      - TUNNEL_SERVICE_TOKEN_SECRET=${DB_CF_ACCESS_CLIENT_SECRET}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
     ports:
       - "5432:5432"
-    command: > 
-      access tcp --hostname db-dev.pcglangops.com
-      --url 0.0.0.0:5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../backup.dump:/tmp/backup.dump:ro
     networks:
-      - shared-network
+      - langops-dev
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langops_user -d langops"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
+volumes:
+  pgdata:
 
-
-# Using 0.0.0.0 so it listens on all interfaces, not just insinde its own container
 networks:
-  shared-network:
+  langops-dev:
     external: true
-    name: dev-bridge-network
