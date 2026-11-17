@@ -3,11 +3,11 @@ from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, Asyn
 from sqlalchemy.orm import declarative_base
 
 
-USER = os.environ.get("DB_USER")
-PASSWORD = os.environ.get("DB_PASSWORD")
-HOST = os.environ.get("DB_HOST")
-DB_NAME = os.environ.get("DB_NAME")
-PORT = os.environ.get("DB_PORT")
+USER = os.environ.get("POSTGRES_USER")
+PASSWORD = os.environ.get("POSTGRES_PASSWORD")
+HOST = os.environ.get("POSTGRES_HOST")
+DB_NAME = os.environ.get("POSTGRES_DATABASE")
+PORT = os.environ.get("POSTGRES_PORT")
 
 DATABASE_URL = f"postgresql+asyncpg://{USER}:{PASSWORD}@{HOST}:{PORT}/{DB_NAME}"
 

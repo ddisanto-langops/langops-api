@@ -56,8 +56,15 @@ Cloudflare's JWTs have an `aud` claim, which must match at least one entry in th
 """
 
 app = FastAPI(title="PCG LangOps API", description=auth_docs_blurb, version="1.0.5", default_response_class=CamelJSONResponse)
+
 logger = logging.getLogger("uvicorn.error")
+# Inform user which auth scheme is active
+logger.info(f"API is operating in {os.getenv("ENVIRONMENT")} mode.\n")
+
+# Expose metrics to Prometheus
 Instrumentator().instrument(app).expose(app)
+
+
 
 # -------------------
 # API ROUTES

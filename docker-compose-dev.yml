@@ -12,7 +12,6 @@ services:
       - .:/app
     environment:
       - WATCHFILES_FORCE_POLLING=true # make sure it hot-reloads on edits
-      - DB_HOST=${DB_HOST_DEV}
     depends_on:
       - postgres
     networks:
@@ -24,10 +23,6 @@ services:
     restart: unless-stopped
     env_file:
       - .env.dev
-    environment:
-      POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
-      POSTGRES_DB: ${DB_NAME}
     ports:
       - "5432:5432"
     volumes:
