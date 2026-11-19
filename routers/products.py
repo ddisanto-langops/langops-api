@@ -101,7 +101,6 @@ async def get_products(
     
     
     # Default behavior: select all products within limit and offset, order ascending.
-    # NOTE: Excludes deleted products by default, unless exclude_deleted is set to True
     statement = (
         select(LangOpsProductORM)
         .order_by(desc(LangOpsProductORM.trello_date_last_activity))
