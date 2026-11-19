@@ -48,7 +48,8 @@ All application routes are mounted under:
 ## Main Route Groups
 
 ### API Status
-
+- `GET /api/v1/metrics`  
+	Exposes Prometheus metrics to allow for monitoring 
 - `HEAD /api/v1/status`  
 	Basic connectivity check
 - `GET /api/v1/status/database`  
