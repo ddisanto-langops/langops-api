@@ -26,8 +26,8 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
-      - ../backup.dump:/tmp/backup.dump:ro
+      - ./create_table.sql:/docker-entrypoint-initdb.d/01_create_table.sql
+      - ./seed.sql:/docker-entrypoint-initdb.d/02_seed.sql
     networks:
       - langops-dev
     healthcheck:
